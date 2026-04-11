@@ -17,27 +17,6 @@ BASE_HF = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
 # Добавить новый голос: вписать запись в VOICES_CONFIG и SPEAKERS.
 
 VOICES_CONFIG = {
-    # Russian
-    "ru_dmitri": {
-        "model":   "ru_RU-dmitri-medium",
-        "hf_path": "ru/ru_RU/dmitri/medium",
-        "gender":  "male",
-    },
-    "ru_irina": {
-        "model":   "ru_RU-irina-medium",
-        "hf_path": "ru/ru_RU/irina/medium",
-        "gender":  "female",
-    },
-    "ru_ruslan": {
-        "model":   "ru_RU-ruslan-medium",
-        "hf_path": "ru/ru_RU/ruslan/medium",
-        "gender":  "male",
-    },
-    "ru_denis": {
-        "model":   "ru_RU-denis-medium",
-        "hf_path": "ru/ru_RU/denis/medium",
-        "gender":  "male",
-    },
     # English
     "en_ryan": {
         "model":   "en_US-ryan-high",
@@ -47,11 +26,6 @@ VOICES_CONFIG = {
     "en_lessac": {
         "model":   "en_US-lessac-high",
         "hf_path": "en/en_US/lessac/high",
-        "gender":  "female",
-    },
-    "en_amy": {
-        "model":   "en_US-amy-medium",
-        "hf_path": "en/en_US/amy/medium",
         "gender":  "female",
     },
     # Spanish
@@ -68,13 +42,11 @@ VOICES_CONFIG = {
 }
 
 SPEAKERS: dict[str, set[str]] = {
-    "ru": {"ru_dmitri", "ru_irina", "ru_ruslan", "ru_denis"},
-    "en": {"en_ryan", "en_lessac", "en_amy"},
+    "en": {"en_ryan", "en_lessac"},
     "es": {"es_claude", "es_davefx"},
 }
 
 DEFAULT_SPEAKERS: dict[str, str] = {
-    "ru": "ru_dmitri",
     "en": "en_ryan",
     "es": "es_claude",
 }
@@ -132,11 +104,11 @@ def _get_voice(speaker: str) -> PiperVoice:
 
 
 def preload_default_voices():
-    """Скачать и загрузить дефолтные голоса при старте."""
-    for lang, speaker in DEFAULT_SPEAKERS.items():
+    """Скачать и загрузить все сконфигурированные голоса при старте."""
+    for speaker in VOICES_CONFIG:
         try:
             _get_voice(speaker)
-            logging.getLogger().info(f"Preloaded default voice: {speaker} ({lang})")
+            logging.getLogger().info(f"Preloaded voice: {speaker}")
         except Exception as e:
             logging.getLogger().warning(f"Could not preload {speaker}: {e}")
 
