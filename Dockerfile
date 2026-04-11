@@ -18,4 +18,4 @@ COPY . /tts
 # Модели скачаются сюда при первом запросе (или при preload на старте)
 RUN mkdir -p /tts/models
 
-CMD ["uvicorn", "main:server", "--host", "0.0.0.0", "--port", "4323", "--workers", "1"]
+CMD ["sh", "-c", "cd app; uvicorn main:server --host 0.0.0.0 --port 4323 --workers 1"]
