@@ -23,9 +23,9 @@ VOICES_CONFIG = {
         "hf_path": "en/en_US/ryan/high",
         "gender":  "male",
     },
-    "en_lessac": {
-        "model":   "en_US-lessac-high",
-        "hf_path": "en/en_US/lessac/high",
+    "en_amy": {
+        "model":   "en_US-amy-medium",
+        "hf_path": "en/en_US/amy/medium",
         "gender":  "female",
     },
     # Spanish
@@ -42,7 +42,7 @@ VOICES_CONFIG = {
 }
 
 SPEAKERS: dict[str, set[str]] = {
-    "en": {"en_ryan", "en_lessac"},
+    "en": {"en_ryan", "en_amy"},
     "es": {"es_claude", "es_davefx"},
 }
 
